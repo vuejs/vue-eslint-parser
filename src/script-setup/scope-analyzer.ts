@@ -108,6 +108,10 @@ function isVueFileImport(variable: escopeTypes.Variable | undefined) {
     return (
         def?.node.type === "ImportDefaultSpecifier" &&
         def.parent.importKind !== "type" &&
+        // In Vue, only default imports from `.vue` files take precedence.
+        // e.g. with `import Foo from './Foo'` and `const foo = ref()`,
+        // `<foo>` renders `foo`, so `Foo` is actually unused.
+        // https://github.com/vuejs/core/blob/v3.5.46/packages/compiler-sfc/src/compileScript.ts#L756-L761
         def.parent.source.value.endsWith(".vue")
     )
 }
