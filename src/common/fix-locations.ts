@@ -105,7 +105,7 @@ export function fixLocation<T extends HasLocation>(
     if (d1 !== 0) {
         range[1] += d1
         if (node.end != null) {
-            node.end += d0
+            node.end += d1
         }
     }
     // Recompute `loc` even if the offset is 0, because the parsed code may have
