@@ -101,15 +101,18 @@ export function fixLocation<T extends HasLocation>(
         if (node.start != null) {
             node.start += d0
         }
-        loc.start = locationCalculator.getLocFromIndex(range[0])
     }
     if (d1 !== 0) {
         range[1] += d1
         if (node.end != null) {
             node.end += d0
         }
-        loc.end = locationCalculator.getLocFromIndex(range[1])
     }
+    // Recompute `loc` even if the offset is 0, because the parsed code may have
+    // a different line layout than the original source code.
+    // E.g. the code which combines `<script>` and `<script setup>`.
+    loc.start = locationCalculator.getLocFromIndex(range[0])
+    loc.end = locationCalculator.getLocFromIndex(range[1])
 
     return node
 }
