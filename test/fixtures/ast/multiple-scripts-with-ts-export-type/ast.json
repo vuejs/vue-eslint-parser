@@ -1,0 +1,3126 @@
+{
+    "type": "Program",
+    "range": [
+        19,
+        214
+    ],
+    "body": [
+        {
+            "type": "ExportDefaultDeclaration",
+            "declaration": {
+                "type": "ObjectExpression",
+                "properties": [],
+                "range": [
+                    34,
+                    36
+                ],
+                "loc": {
+                    "end": {
+                        "line": 2,
+                        "column": 17
+                    },
+                    "start": {
+                        "line": 2,
+                        "column": 15
+                    }
+                }
+            },
+            "exportKind": "value",
+            "range": [
+                19,
+                36
+            ],
+            "loc": {
+                "end": {
+                    "line": 2,
+                    "column": 17
+                },
+                "start": {
+                    "line": 2,
+                    "column": 0
+                }
+            }
+        },
+        {
+            "type": "TSTypeAliasDeclaration",
+            "declare": false,
+            "id": {
+                "type": "Identifier",
+                "decorators": [],
+                "name": "Props",
+                "optional": false,
+                "range": [
+                    78,
+                    83
+                ],
+                "loc": {
+                    "end": {
+                        "line": 6,
+                        "column": 10
+                    },
+                    "start": {
+                        "line": 6,
+                        "column": 5
+                    }
+                }
+            },
+            "typeAnnotation": {
+                "type": "TSTypeLiteral",
+                "members": [
+                    {
+                        "type": "TSPropertySignature",
+                        "computed": false,
+                        "key": {
+                            "type": "Identifier",
+                            "decorators": [],
+                            "name": "msg",
+                            "optional": false,
+                            "range": [
+                                87,
+                                90
+                            ],
+                            "loc": {
+                                "end": {
+                                    "line": 6,
+                                    "column": 17
+                                },
+                                "start": {
+                                    "line": 6,
+                                    "column": 14
+                                }
+                            }
+                        },
+                        "optional": false,
+                        "readonly": false,
+                        "static": false,
+                        "typeAnnotation": {
+                            "type": "TSTypeAnnotation",
+                            "loc": {
+                                "end": {
+                                    "line": 6,
+                                    "column": 25
+                                },
+                                "start": {
+                                    "line": 6,
+                                    "column": 17
+                                }
+                            },
+                            "range": [
+                                90,
+                                98
+                            ],
+                            "typeAnnotation": {
+                                "type": "TSStringKeyword",
+                                "range": [
+                                    92,
+                                    98
+                                ],
+                                "loc": {
+                                    "end": {
+                                        "line": 6,
+                                        "column": 25
+                                    },
+                                    "start": {
+                                        "line": 6,
+                                        "column": 19
+                                    }
+                                }
+                            }
+                        },
+                        "range": [
+                            87,
+                            98
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 6,
+                                "column": 25
+                            },
+                            "start": {
+                                "line": 6,
+                                "column": 14
+                            }
+                        }
+                    }
+                ],
+                "range": [
+                    86,
+                    99
+                ],
+                "loc": {
+                    "end": {
+                        "line": 6,
+                        "column": 26
+                    },
+                    "start": {
+                        "line": 6,
+                        "column": 13
+                    }
+                }
+            },
+            "range": [
+                73,
+                99
+            ],
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 26
+                },
+                "start": {
+                    "line": 6,
+                    "column": 0
+                }
+            }
+        },
+        {
+            "type": "TSTypeAliasDeclaration",
+            "declare": false,
+            "id": {
+                "type": "Identifier",
+                "decorators": [],
+                "name": "Emits",
+                "optional": false,
+                "range": [
+                    105,
+                    110
+                ],
+                "loc": {
+                    "end": {
+                        "line": 7,
+                        "column": 10
+                    },
+                    "start": {
+                        "line": 7,
+                        "column": 5
+                    }
+                }
+            },
+            "typeAnnotation": {
+                "type": "TSTypeLiteral",
+                "members": [
+                    {
+                        "type": "TSPropertySignature",
+                        "computed": false,
+                        "key": {
+                            "type": "Identifier",
+                            "decorators": [],
+                            "name": "change",
+                            "optional": false,
+                            "range": [
+                                114,
+                                120
+                            ],
+                            "loc": {
+                                "end": {
+                                    "line": 7,
+                                    "column": 20
+                                },
+                                "start": {
+                                    "line": 7,
+                                    "column": 14
+                                }
+                            }
+                        },
+                        "optional": false,
+                        "readonly": false,
+                        "static": false,
+                        "typeAnnotation": {
+                            "type": "TSTypeAnnotation",
+                            "loc": {
+                                "end": {
+                                    "line": 7,
+                                    "column": 37
+                                },
+                                "start": {
+                                    "line": 7,
+                                    "column": 20
+                                }
+                            },
+                            "range": [
+                                120,
+                                137
+                            ],
+                            "typeAnnotation": {
+                                "type": "TSTupleType",
+                                "elementTypes": [
+                                    {
+                                        "type": "TSNamedTupleMember",
+                                        "elementType": {
+                                            "type": "TSStringKeyword",
+                                            "range": [
+                                                130,
+                                                136
+                                            ],
+                                            "loc": {
+                                                "end": {
+                                                    "line": 7,
+                                                    "column": 36
+                                                },
+                                                "start": {
+                                                    "line": 7,
+                                                    "column": 30
+                                                }
+                                            }
+                                        },
+                                        "label": {
+                                            "type": "Identifier",
+                                            "decorators": [],
+                                            "name": "value",
+                                            "optional": false,
+                                            "range": [
+                                                123,
+                                                128
+                                            ],
+                                            "loc": {
+                                                "end": {
+                                                    "line": 7,
+                                                    "column": 28
+                                                },
+                                                "start": {
+                                                    "line": 7,
+                                                    "column": 23
+                                                }
+                                            }
+                                        },
+                                        "optional": false,
+                                        "range": [
+                                            123,
+                                            136
+                                        ],
+                                        "loc": {
+                                            "end": {
+                                                "line": 7,
+                                                "column": 36
+                                            },
+                                            "start": {
+                                                "line": 7,
+                                                "column": 23
+                                            }
+                                        }
+                                    }
+                                ],
+                                "range": [
+                                    122,
+                                    137
+                                ],
+                                "loc": {
+                                    "end": {
+                                        "line": 7,
+                                        "column": 37
+                                    },
+                                    "start": {
+                                        "line": 7,
+                                        "column": 22
+                                    }
+                                }
+                            }
+                        },
+                        "range": [
+                            114,
+                            137
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 7,
+                                "column": 37
+                            },
+                            "start": {
+                                "line": 7,
+                                "column": 14
+                            }
+                        }
+                    }
+                ],
+                "range": [
+                    113,
+                    138
+                ],
+                "loc": {
+                    "end": {
+                        "line": 7,
+                        "column": 38
+                    },
+                    "start": {
+                        "line": 7,
+                        "column": 13
+                    }
+                }
+            },
+            "range": [
+                100,
+                138
+            ],
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 38
+                },
+                "start": {
+                    "line": 7,
+                    "column": 0
+                }
+            }
+        },
+        {
+            "type": "ExpressionStatement",
+            "expression": {
+                "type": "CallExpression",
+                "arguments": [],
+                "callee": {
+                    "type": "Identifier",
+                    "decorators": [],
+                    "name": "defineProps",
+                    "optional": false,
+                    "range": [
+                        139,
+                        150
+                    ],
+                    "loc": {
+                        "end": {
+                            "line": 8,
+                            "column": 11
+                        },
+                        "start": {
+                            "line": 8,
+                            "column": 0
+                        }
+                    }
+                },
+                "optional": false,
+                "typeArguments": {
+                    "type": "TSTypeParameterInstantiation",
+                    "range": [
+                        150,
+                        157
+                    ],
+                    "params": [
+                        {
+                            "type": "TSTypeReference",
+                            "typeName": {
+                                "type": "Identifier",
+                                "decorators": [],
+                                "name": "Props",
+                                "optional": false,
+                                "range": [
+                                    151,
+                                    156
+                                ],
+                                "loc": {
+                                    "end": {
+                                        "line": 8,
+                                        "column": 17
+                                    },
+                                    "start": {
+                                        "line": 8,
+                                        "column": 12
+                                    }
+                                }
+                            },
+                            "range": [
+                                151,
+                                156
+                            ],
+                            "loc": {
+                                "end": {
+                                    "line": 8,
+                                    "column": 17
+                                },
+                                "start": {
+                                    "line": 8,
+                                    "column": 12
+                                }
+                            }
+                        }
+                    ],
+                    "loc": {
+                        "end": {
+                            "line": 8,
+                            "column": 18
+                        },
+                        "start": {
+                            "line": 8,
+                            "column": 11
+                        }
+                    }
+                },
+                "range": [
+                    139,
+                    159
+                ],
+                "loc": {
+                    "end": {
+                        "line": 8,
+                        "column": 20
+                    },
+                    "start": {
+                        "line": 8,
+                        "column": 0
+                    }
+                }
+            },
+            "range": [
+                139,
+                159
+            ],
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 20
+                },
+                "start": {
+                    "line": 8,
+                    "column": 0
+                }
+            }
+        },
+        {
+            "type": "ExportNamedDeclaration",
+            "attributes": [],
+            "declaration": null,
+            "exportKind": "type",
+            "source": null,
+            "specifiers": [
+                {
+                    "type": "ExportSpecifier",
+                    "exported": {
+                        "type": "Identifier",
+                        "decorators": [],
+                        "name": "Props",
+                        "optional": false,
+                        "range": [
+                            173,
+                            178
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 9,
+                                "column": 18
+                            },
+                            "start": {
+                                "line": 9,
+                                "column": 13
+                            }
+                        }
+                    },
+                    "exportKind": "value",
+                    "local": {
+                        "type": "Identifier",
+                        "decorators": [],
+                        "name": "Props",
+                        "optional": false,
+                        "range": [
+                            173,
+                            178
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 9,
+                                "column": 18
+                            },
+                            "start": {
+                                "line": 9,
+                                "column": 13
+                            }
+                        }
+                    },
+                    "range": [
+                        173,
+                        178
+                    ],
+                    "loc": {
+                        "end": {
+                            "line": 9,
+                            "column": 18
+                        },
+                        "start": {
+                            "line": 9,
+                            "column": 13
+                        }
+                    }
+                }
+            ],
+            "range": [
+                160,
+                179
+            ],
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 19
+                },
+                "start": {
+                    "line": 9,
+                    "column": 0
+                }
+            }
+        },
+        {
+            "type": "ExportNamedDeclaration",
+            "attributes": [],
+            "declaration": null,
+            "exportKind": "type",
+            "source": null,
+            "specifiers": [
+                {
+                    "type": "ExportSpecifier",
+                    "exported": {
+                        "type": "Identifier",
+                        "decorators": [],
+                        "name": "ChangeEmits",
+                        "optional": false,
+                        "range": [
+                            202,
+                            213
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 10,
+                                "column": 33
+                            },
+                            "start": {
+                                "line": 10,
+                                "column": 22
+                            }
+                        }
+                    },
+                    "exportKind": "value",
+                    "local": {
+                        "type": "Identifier",
+                        "decorators": [],
+                        "name": "Emits",
+                        "optional": false,
+                        "range": [
+                            193,
+                            198
+                        ],
+                        "loc": {
+                            "end": {
+                                "line": 10,
+                                "column": 18
+                            },
+                            "start": {
+                                "line": 10,
+                                "column": 13
+                            }
+                        }
+                    },
+                    "range": [
+                        193,
+                        213
+                    ],
+                    "loc": {
+                        "end": {
+                            "line": 10,
+                            "column": 33
+                        },
+                        "start": {
+                            "line": 10,
+                            "column": 13
+                        }
+                    }
+                }
+            ],
+            "range": [
+                180,
+                214
+            ],
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 34
+                },
+                "start": {
+                    "line": 10,
+                    "column": 0
+                }
+            }
+        }
+    ],
+    "comments": [],
+    "sourceType": "module",
+    "tokens": [
+        {
+            "type": "Punctuator",
+            "range": [
+                0,
+                18
+            ],
+            "loc": {
+                "start": {
+                    "line": 1,
+                    "column": 0
+                },
+                "end": {
+                    "line": 1,
+                    "column": 18
+                }
+            },
+            "value": "<script>"
+        },
+        {
+            "type": "Keyword",
+            "loc": {
+                "end": {
+                    "line": 2,
+                    "column": 6
+                },
+                "start": {
+                    "line": 2,
+                    "column": 0
+                }
+            },
+            "range": [
+                19,
+                25
+            ],
+            "value": "export"
+        },
+        {
+            "type": "Keyword",
+            "loc": {
+                "end": {
+                    "line": 2,
+                    "column": 14
+                },
+                "start": {
+                    "line": 2,
+                    "column": 7
+                }
+            },
+            "range": [
+                26,
+                33
+            ],
+            "value": "default"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 2,
+                    "column": 16
+                },
+                "start": {
+                    "line": 2,
+                    "column": 15
+                }
+            },
+            "range": [
+                34,
+                35
+            ],
+            "value": "{"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 2,
+                    "column": 17
+                },
+                "start": {
+                    "line": 2,
+                    "column": 16
+                }
+            },
+            "range": [
+                35,
+                36
+            ],
+            "value": "}"
+        },
+        {
+            "type": "Punctuator",
+            "range": [
+                37,
+                46
+            ],
+            "loc": {
+                "start": {
+                    "line": 3,
+                    "column": 0
+                },
+                "end": {
+                    "line": 3,
+                    "column": 9
+                }
+            },
+            "value": "</script>"
+        },
+        {
+            "type": "Punctuator",
+            "range": [
+                48,
+                72
+            ],
+            "loc": {
+                "start": {
+                    "line": 5,
+                    "column": 0
+                },
+                "end": {
+                    "line": 5,
+                    "column": 24
+                }
+            },
+            "value": "<script>"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 4
+                },
+                "start": {
+                    "line": 6,
+                    "column": 0
+                }
+            },
+            "range": [
+                73,
+                77
+            ],
+            "value": "type"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 10
+                },
+                "start": {
+                    "line": 6,
+                    "column": 5
+                }
+            },
+            "range": [
+                78,
+                83
+            ],
+            "value": "Props"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 12
+                },
+                "start": {
+                    "line": 6,
+                    "column": 11
+                }
+            },
+            "range": [
+                84,
+                85
+            ],
+            "value": "="
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 14
+                },
+                "start": {
+                    "line": 6,
+                    "column": 13
+                }
+            },
+            "range": [
+                86,
+                87
+            ],
+            "value": "{"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 17
+                },
+                "start": {
+                    "line": 6,
+                    "column": 14
+                }
+            },
+            "range": [
+                87,
+                90
+            ],
+            "value": "msg"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 18
+                },
+                "start": {
+                    "line": 6,
+                    "column": 17
+                }
+            },
+            "range": [
+                90,
+                91
+            ],
+            "value": ":"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 25
+                },
+                "start": {
+                    "line": 6,
+                    "column": 19
+                }
+            },
+            "range": [
+                92,
+                98
+            ],
+            "value": "string"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 6,
+                    "column": 26
+                },
+                "start": {
+                    "line": 6,
+                    "column": 25
+                }
+            },
+            "range": [
+                98,
+                99
+            ],
+            "value": "}"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 4
+                },
+                "start": {
+                    "line": 7,
+                    "column": 0
+                }
+            },
+            "range": [
+                100,
+                104
+            ],
+            "value": "type"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 10
+                },
+                "start": {
+                    "line": 7,
+                    "column": 5
+                }
+            },
+            "range": [
+                105,
+                110
+            ],
+            "value": "Emits"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 12
+                },
+                "start": {
+                    "line": 7,
+                    "column": 11
+                }
+            },
+            "range": [
+                111,
+                112
+            ],
+            "value": "="
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 14
+                },
+                "start": {
+                    "line": 7,
+                    "column": 13
+                }
+            },
+            "range": [
+                113,
+                114
+            ],
+            "value": "{"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 20
+                },
+                "start": {
+                    "line": 7,
+                    "column": 14
+                }
+            },
+            "range": [
+                114,
+                120
+            ],
+            "value": "change"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 21
+                },
+                "start": {
+                    "line": 7,
+                    "column": 20
+                }
+            },
+            "range": [
+                120,
+                121
+            ],
+            "value": ":"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 23
+                },
+                "start": {
+                    "line": 7,
+                    "column": 22
+                }
+            },
+            "range": [
+                122,
+                123
+            ],
+            "value": "["
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 28
+                },
+                "start": {
+                    "line": 7,
+                    "column": 23
+                }
+            },
+            "range": [
+                123,
+                128
+            ],
+            "value": "value"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 29
+                },
+                "start": {
+                    "line": 7,
+                    "column": 28
+                }
+            },
+            "range": [
+                128,
+                129
+            ],
+            "value": ":"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 36
+                },
+                "start": {
+                    "line": 7,
+                    "column": 30
+                }
+            },
+            "range": [
+                130,
+                136
+            ],
+            "value": "string"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 37
+                },
+                "start": {
+                    "line": 7,
+                    "column": 36
+                }
+            },
+            "range": [
+                136,
+                137
+            ],
+            "value": "]"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 7,
+                    "column": 38
+                },
+                "start": {
+                    "line": 7,
+                    "column": 37
+                }
+            },
+            "range": [
+                137,
+                138
+            ],
+            "value": "}"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 11
+                },
+                "start": {
+                    "line": 8,
+                    "column": 0
+                }
+            },
+            "range": [
+                139,
+                150
+            ],
+            "value": "defineProps"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 12
+                },
+                "start": {
+                    "line": 8,
+                    "column": 11
+                }
+            },
+            "range": [
+                150,
+                151
+            ],
+            "value": "<"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 17
+                },
+                "start": {
+                    "line": 8,
+                    "column": 12
+                }
+            },
+            "range": [
+                151,
+                156
+            ],
+            "value": "Props"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 18
+                },
+                "start": {
+                    "line": 8,
+                    "column": 17
+                }
+            },
+            "range": [
+                156,
+                157
+            ],
+            "value": ">"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 19
+                },
+                "start": {
+                    "line": 8,
+                    "column": 18
+                }
+            },
+            "range": [
+                157,
+                158
+            ],
+            "value": "("
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 8,
+                    "column": 20
+                },
+                "start": {
+                    "line": 8,
+                    "column": 19
+                }
+            },
+            "range": [
+                158,
+                159
+            ],
+            "value": ")"
+        },
+        {
+            "type": "Keyword",
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 6
+                },
+                "start": {
+                    "line": 9,
+                    "column": 0
+                }
+            },
+            "range": [
+                160,
+                166
+            ],
+            "value": "export"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 11
+                },
+                "start": {
+                    "line": 9,
+                    "column": 7
+                }
+            },
+            "range": [
+                167,
+                171
+            ],
+            "value": "type"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 13
+                },
+                "start": {
+                    "line": 9,
+                    "column": 12
+                }
+            },
+            "range": [
+                172,
+                173
+            ],
+            "value": "{"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 18
+                },
+                "start": {
+                    "line": 9,
+                    "column": 13
+                }
+            },
+            "range": [
+                173,
+                178
+            ],
+            "value": "Props"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 9,
+                    "column": 19
+                },
+                "start": {
+                    "line": 9,
+                    "column": 18
+                }
+            },
+            "range": [
+                178,
+                179
+            ],
+            "value": "}"
+        },
+        {
+            "type": "Keyword",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 6
+                },
+                "start": {
+                    "line": 10,
+                    "column": 0
+                }
+            },
+            "range": [
+                180,
+                186
+            ],
+            "value": "export"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 11
+                },
+                "start": {
+                    "line": 10,
+                    "column": 7
+                }
+            },
+            "range": [
+                187,
+                191
+            ],
+            "value": "type"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 13
+                },
+                "start": {
+                    "line": 10,
+                    "column": 12
+                }
+            },
+            "range": [
+                192,
+                193
+            ],
+            "value": "{"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 18
+                },
+                "start": {
+                    "line": 10,
+                    "column": 13
+                }
+            },
+            "range": [
+                193,
+                198
+            ],
+            "value": "Emits"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 21
+                },
+                "start": {
+                    "line": 10,
+                    "column": 19
+                }
+            },
+            "range": [
+                199,
+                201
+            ],
+            "value": "as"
+        },
+        {
+            "type": "Identifier",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 33
+                },
+                "start": {
+                    "line": 10,
+                    "column": 22
+                }
+            },
+            "range": [
+                202,
+                213
+            ],
+            "value": "ChangeEmits"
+        },
+        {
+            "type": "Punctuator",
+            "loc": {
+                "end": {
+                    "line": 10,
+                    "column": 34
+                },
+                "start": {
+                    "line": 10,
+                    "column": 33
+                }
+            },
+            "range": [
+                213,
+                214
+            ],
+            "value": "}"
+        },
+        {
+            "type": "Punctuator",
+            "range": [
+                215,
+                224
+            ],
+            "loc": {
+                "start": {
+                    "line": 11,
+                    "column": 0
+                },
+                "end": {
+                    "line": 11,
+                    "column": 9
+                }
+            },
+            "value": "</script>"
+        }
+    ],
+    "loc": {
+        "end": {
+            "line": 10,
+            "column": 34
+        },
+        "start": {
+            "line": 2,
+            "column": 0
+        }
+    },
+    "templateBody": {
+        "type": "VElement",
+        "range": [
+            226,
+            273
+        ],
+        "loc": {
+            "start": {
+                "line": 13,
+                "column": 0
+            },
+            "end": {
+                "line": 15,
+                "column": 11
+            }
+        },
+        "name": "template",
+        "rawName": "template",
+        "namespace": "http://www.w3.org/1999/xhtml",
+        "startTag": {
+            "type": "VStartTag",
+            "range": [
+                226,
+                236
+            ],
+            "loc": {
+                "start": {
+                    "line": 13,
+                    "column": 0
+                },
+                "end": {
+                    "line": 13,
+                    "column": 10
+                }
+            },
+            "selfClosing": false,
+            "attributes": []
+        },
+        "children": [
+            {
+                "type": "VText",
+                "range": [
+                    236,
+                    241
+                ],
+                "loc": {
+                    "start": {
+                        "line": 13,
+                        "column": 10
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 4
+                    }
+                },
+                "value": "\n    "
+            },
+            {
+                "type": "VElement",
+                "range": [
+                    241,
+                    261
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 4
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 24
+                    }
+                },
+                "name": "div",
+                "rawName": "div",
+                "namespace": "http://www.w3.org/1999/xhtml",
+                "startTag": {
+                    "type": "VStartTag",
+                    "range": [
+                        241,
+                        246
+                    ],
+                    "loc": {
+                        "start": {
+                            "line": 14,
+                            "column": 4
+                        },
+                        "end": {
+                            "line": 14,
+                            "column": 9
+                        }
+                    },
+                    "selfClosing": false,
+                    "attributes": []
+                },
+                "children": [
+                    {
+                        "type": "VExpressionContainer",
+                        "range": [
+                            246,
+                            255
+                        ],
+                        "loc": {
+                            "start": {
+                                "line": 14,
+                                "column": 9
+                            },
+                            "end": {
+                                "line": 14,
+                                "column": 18
+                            }
+                        },
+                        "expression": {
+                            "type": "Identifier",
+                            "decorators": [],
+                            "name": "msg",
+                            "optional": false,
+                            "range": [
+                                249,
+                                252
+                            ],
+                            "loc": {
+                                "end": {
+                                    "line": 14,
+                                    "column": 15
+                                },
+                                "start": {
+                                    "line": 14,
+                                    "column": 12
+                                }
+                            }
+                        },
+                        "references": [
+                            {
+                                "id": {
+                                    "type": "Identifier",
+                                    "decorators": [],
+                                    "name": "msg",
+                                    "optional": false,
+                                    "range": [
+                                        249,
+                                        252
+                                    ],
+                                    "loc": {
+                                        "end": {
+                                            "line": 14,
+                                            "column": 15
+                                        },
+                                        "start": {
+                                            "line": 14,
+                                            "column": 12
+                                        }
+                                    }
+                                },
+                                "mode": "r",
+                                "isValueReference": true,
+                                "isTypeReference": false
+                            }
+                        ]
+                    }
+                ],
+                "endTag": {
+                    "type": "VEndTag",
+                    "range": [
+                        255,
+                        261
+                    ],
+                    "loc": {
+                        "start": {
+                            "line": 14,
+                            "column": 18
+                        },
+                        "end": {
+                            "line": 14,
+                            "column": 24
+                        }
+                    }
+                },
+                "variables": []
+            },
+            {
+                "type": "VText",
+                "range": [
+                    261,
+                    262
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 24
+                    },
+                    "end": {
+                        "line": 15,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            }
+        ],
+        "endTag": {
+            "type": "VEndTag",
+            "range": [
+                262,
+                273
+            ],
+            "loc": {
+                "start": {
+                    "line": 15,
+                    "column": 0
+                },
+                "end": {
+                    "line": 15,
+                    "column": 11
+                }
+            }
+        },
+        "variables": [],
+        "tokens": [
+            {
+                "type": "HTMLTagOpen",
+                "range": [
+                    0,
+                    7
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 7
+                    }
+                },
+                "value": "script"
+            },
+            {
+                "type": "HTMLIdentifier",
+                "range": [
+                    8,
+                    12
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 12
+                    }
+                },
+                "value": "lang"
+            },
+            {
+                "type": "HTMLAssociation",
+                "range": [
+                    12,
+                    13
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 12
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 13
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLLiteral",
+                "range": [
+                    13,
+                    17
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 13
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 17
+                    }
+                },
+                "value": "ts"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    17,
+                    18
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 17
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 18
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    18,
+                    19
+                ],
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 18
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    19,
+                    25
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 6
+                    }
+                },
+                "value": "export"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    25,
+                    26
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 6
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 7
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    26,
+                    33
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 7
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 14
+                    }
+                },
+                "value": "default"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    33,
+                    34
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 14
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 15
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    34,
+                    36
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 15
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 17
+                    }
+                },
+                "value": "{}"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    36,
+                    37
+                ],
+                "loc": {
+                    "start": {
+                        "line": 2,
+                        "column": 17
+                    },
+                    "end": {
+                        "line": 3,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLEndTagOpen",
+                "range": [
+                    37,
+                    45
+                ],
+                "loc": {
+                    "start": {
+                        "line": 3,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 3,
+                        "column": 8
+                    }
+                },
+                "value": "script"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    45,
+                    46
+                ],
+                "loc": {
+                    "start": {
+                        "line": 3,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 3,
+                        "column": 9
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    46,
+                    48
+                ],
+                "loc": {
+                    "start": {
+                        "line": 3,
+                        "column": 9
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 0
+                    }
+                },
+                "value": "\n\n"
+            },
+            {
+                "type": "HTMLTagOpen",
+                "range": [
+                    48,
+                    55
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 7
+                    }
+                },
+                "value": "script"
+            },
+            {
+                "type": "HTMLIdentifier",
+                "range": [
+                    56,
+                    61
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 13
+                    }
+                },
+                "value": "setup"
+            },
+            {
+                "type": "HTMLIdentifier",
+                "range": [
+                    62,
+                    66
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 14
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 18
+                    }
+                },
+                "value": "lang"
+            },
+            {
+                "type": "HTMLAssociation",
+                "range": [
+                    66,
+                    67
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 18
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 19
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLLiteral",
+                "range": [
+                    67,
+                    71
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 19
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 23
+                    }
+                },
+                "value": "ts"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    71,
+                    72
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 23
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 24
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    72,
+                    73
+                ],
+                "loc": {
+                    "start": {
+                        "line": 5,
+                        "column": 24
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    73,
+                    77
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 4
+                    }
+                },
+                "value": "type"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    77,
+                    78
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 4
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 5
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    78,
+                    83
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 5
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 10
+                    }
+                },
+                "value": "Props"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    83,
+                    84
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 10
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 11
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    84,
+                    85
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 11
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 12
+                    }
+                },
+                "value": "="
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    85,
+                    86
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 12
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 13
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    86,
+                    91
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 13
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 18
+                    }
+                },
+                "value": "{msg:"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    91,
+                    92
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 18
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 19
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    92,
+                    99
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 19
+                    },
+                    "end": {
+                        "line": 6,
+                        "column": 26
+                    }
+                },
+                "value": "string}"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    99,
+                    100
+                ],
+                "loc": {
+                    "start": {
+                        "line": 6,
+                        "column": 26
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    100,
+                    104
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 4
+                    }
+                },
+                "value": "type"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    104,
+                    105
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 4
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 5
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    105,
+                    110
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 5
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 10
+                    }
+                },
+                "value": "Emits"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    110,
+                    111
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 10
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 11
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    111,
+                    112
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 11
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 12
+                    }
+                },
+                "value": "="
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    112,
+                    113
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 12
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 13
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    113,
+                    121
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 13
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 21
+                    }
+                },
+                "value": "{change:"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    121,
+                    122
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 21
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 22
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    122,
+                    129
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 22
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 29
+                    }
+                },
+                "value": "[value:"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    129,
+                    130
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 29
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 30
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    130,
+                    138
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 30
+                    },
+                    "end": {
+                        "line": 7,
+                        "column": 38
+                    }
+                },
+                "value": "string]}"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    138,
+                    139
+                ],
+                "loc": {
+                    "start": {
+                        "line": 7,
+                        "column": 38
+                    },
+                    "end": {
+                        "line": 8,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    139,
+                    159
+                ],
+                "loc": {
+                    "start": {
+                        "line": 8,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 8,
+                        "column": 20
+                    }
+                },
+                "value": "defineProps<Props>()"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    159,
+                    160
+                ],
+                "loc": {
+                    "start": {
+                        "line": 8,
+                        "column": 20
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    160,
+                    166
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 6
+                    }
+                },
+                "value": "export"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    166,
+                    167
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 6
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 7
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    167,
+                    171
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 7
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 11
+                    }
+                },
+                "value": "type"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    171,
+                    172
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 11
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 12
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    172,
+                    179
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 12
+                    },
+                    "end": {
+                        "line": 9,
+                        "column": 19
+                    }
+                },
+                "value": "{Props}"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    179,
+                    180
+                ],
+                "loc": {
+                    "start": {
+                        "line": 9,
+                        "column": 19
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    180,
+                    186
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 6
+                    }
+                },
+                "value": "export"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    186,
+                    187
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 6
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 7
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    187,
+                    191
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 7
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 11
+                    }
+                },
+                "value": "type"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    191,
+                    192
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 11
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 12
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    192,
+                    198
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 12
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 18
+                    }
+                },
+                "value": "{Emits"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    198,
+                    199
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 18
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 19
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    199,
+                    201
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 19
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 21
+                    }
+                },
+                "value": "as"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    201,
+                    202
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 21
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 22
+                    }
+                },
+                "value": " "
+            },
+            {
+                "type": "HTMLRawText",
+                "range": [
+                    202,
+                    214
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 22
+                    },
+                    "end": {
+                        "line": 10,
+                        "column": 34
+                    }
+                },
+                "value": "ChangeEmits}"
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    214,
+                    215
+                ],
+                "loc": {
+                    "start": {
+                        "line": 10,
+                        "column": 34
+                    },
+                    "end": {
+                        "line": 11,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLEndTagOpen",
+                "range": [
+                    215,
+                    223
+                ],
+                "loc": {
+                    "start": {
+                        "line": 11,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 11,
+                        "column": 8
+                    }
+                },
+                "value": "script"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    223,
+                    224
+                ],
+                "loc": {
+                    "start": {
+                        "line": 11,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 11,
+                        "column": 9
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    224,
+                    226
+                ],
+                "loc": {
+                    "start": {
+                        "line": 11,
+                        "column": 9
+                    },
+                    "end": {
+                        "line": 13,
+                        "column": 0
+                    }
+                },
+                "value": "\n\n"
+            },
+            {
+                "type": "HTMLTagOpen",
+                "range": [
+                    226,
+                    235
+                ],
+                "loc": {
+                    "start": {
+                        "line": 13,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 13,
+                        "column": 9
+                    }
+                },
+                "value": "template"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    235,
+                    236
+                ],
+                "loc": {
+                    "start": {
+                        "line": 13,
+                        "column": 9
+                    },
+                    "end": {
+                        "line": 13,
+                        "column": 10
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    236,
+                    241
+                ],
+                "loc": {
+                    "start": {
+                        "line": 13,
+                        "column": 10
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 4
+                    }
+                },
+                "value": "\n    "
+            },
+            {
+                "type": "HTMLTagOpen",
+                "range": [
+                    241,
+                    245
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 4
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 8
+                    }
+                },
+                "value": "div"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    245,
+                    246
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 9
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "VExpressionStart",
+                "range": [
+                    246,
+                    248
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 9
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 11
+                    }
+                },
+                "value": "{{"
+            },
+            {
+                "type": "Identifier",
+                "loc": {
+                    "end": {
+                        "line": 14,
+                        "column": 15
+                    },
+                    "start": {
+                        "line": 14,
+                        "column": 12
+                    }
+                },
+                "range": [
+                    249,
+                    252
+                ],
+                "value": "msg"
+            },
+            {
+                "type": "VExpressionEnd",
+                "range": [
+                    253,
+                    255
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 16
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 18
+                    }
+                },
+                "value": "}}"
+            },
+            {
+                "type": "HTMLEndTagOpen",
+                "range": [
+                    255,
+                    260
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 18
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 23
+                    }
+                },
+                "value": "div"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    260,
+                    261
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 23
+                    },
+                    "end": {
+                        "line": 14,
+                        "column": 24
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    261,
+                    262
+                ],
+                "loc": {
+                    "start": {
+                        "line": 14,
+                        "column": 24
+                    },
+                    "end": {
+                        "line": 15,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            },
+            {
+                "type": "HTMLEndTagOpen",
+                "range": [
+                    262,
+                    272
+                ],
+                "loc": {
+                    "start": {
+                        "line": 15,
+                        "column": 0
+                    },
+                    "end": {
+                        "line": 15,
+                        "column": 10
+                    }
+                },
+                "value": "template"
+            },
+            {
+                "type": "HTMLTagClose",
+                "range": [
+                    272,
+                    273
+                ],
+                "loc": {
+                    "start": {
+                        "line": 15,
+                        "column": 10
+                    },
+                    "end": {
+                        "line": 15,
+                        "column": 11
+                    }
+                },
+                "value": ""
+            },
+            {
+                "type": "HTMLWhitespace",
+                "range": [
+                    273,
+                    274
+                ],
+                "loc": {
+                    "start": {
+                        "line": 15,
+                        "column": 11
+                    },
+                    "end": {
+                        "line": 16,
+                        "column": 0
+                    }
+                },
+                "value": "\n"
+            }
+        ],
+        "comments": [],
+        "errors": []
+    }
+}

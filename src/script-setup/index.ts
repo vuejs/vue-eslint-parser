@@ -732,6 +732,19 @@ function getScriptSetupCodeBlocks(
             appendRangeAsStatement(statementCodeBlocks, usedOffset, start)
             // Append declaration
             appendRangeAsStatement(importCodeBlocks, start, end)
+        } else if (
+            body.type === "ExportNamedDeclaration" &&
+            body.declaration == null &&
+            "exportKind" in body &&
+            body.exportKind === "type"
+        ) {
+            // `export type {A}` can not be rewritten to an expression like
+            // `({A})`, so it is moved after the block as is.
+            const [start, end] = getNodeFullRange(body)
+            // Consume code up to the start position.
+            appendRangeAsStatement(statementCodeBlocks, usedOffset, start)
+            // Append declaration
+            appendRangeAsStatement(exportDefaultCodeBlocks, start, end)
         } else if (body.type === "ExportDefaultDeclaration") {
             const [start, end] = getNodeFullRange(body)
             // Consume code up to the start position.
@@ -941,6 +954,31 @@ function remapAST(
                 moduleScope.variables.push(variable)
                 moduleScope.set.set(variable.name, variable)
             }
+        }
+        // Resolve type references from statements moved after the block,
+        // e.g. `export type {A}`, to the restored variables.
+        const blockVariableNames = new Set(
+            blockScope.variables.map((variable) => variable.name),
+        )
+        for (const scope of [moduleScope, moduleScope.upper]) {
+            if (!scope) {
+                continue
+            }
+            scope.through = scope.through.filter((reference) => {
+                const name = reference.identifier.name
+                if (
+                    !reference.isTypeReference ||
+                    !blockVariableNames.has(name)
+                ) {
+                    return true
+                }
+                if (scope === moduleScope) {
+                    const variable = moduleScope.set.get(name)!
+                    reference.resolved = variable
+                    variable.references.push(reference)
+                }
+                return false
+            })
         }
         // Remove scope
         const upper = blockScope.upper
