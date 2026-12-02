@@ -250,7 +250,7 @@ export function parseScriptSetupElements(
                     return block.offset
                 }
             }
-            return offset
+            return 0
         },
         getLocFromIndex: linesAndColumns.getLocFromIndex.bind(linesAndColumns),
     }
@@ -965,7 +965,11 @@ function remapLocationAndTokens(
     const tokens = result.ast.tokens ?? []
 
     const endMap = new Map<number, number>()
+    // Nodes that start at a removed split punctuator, e.g. the `(` of
+    // `export {a}` rewritten to `({a});`, start at the next remaining token.
+    const startMap = new Map<number, number>()
     const buffer: number[] = []
+    let nextTokenStart: number | null = null
     for (let index = tokens.length - 1; index >= 0; index--) {
         const token = tokens[index]
 
@@ -976,18 +980,29 @@ function remapLocationAndTokens(
             // remove
             tokens.splice(index, 1)
             buffer.push(token.range[1])
+            if (nextTokenStart != null) {
+                startMap.set(token.range[0], nextTokenStart)
+            }
             continue
         } else {
             for (const end of buffer) {
                 endMap.set(end, token.range[1])
             }
             buffer.length = 0
+            nextTokenStart = token.range[0]
         }
     }
 
     traverseNodes(result.ast, {
         visitorKeys: result.visitorKeys,
         enterNode(node) {
+            const rangeStart = startMap.get(node.range[0])
+            if (rangeStart != null) {
+                node.range[0] = rangeStart
+                if (node.start != null) {
+                    node.start = rangeStart
+                }
+            }
             const rangeEnd = endMap.get(node.range[1])
             if (rangeEnd != null) {
                 node.range[1] = rangeEnd
