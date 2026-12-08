@@ -548,13 +548,25 @@ function getStandardDirectiveKind(
  * Resolve the variable of the given reference.
  * @param referene The reference to resolve.
  * @param element The belonging element of the reference.
+ * @param skipSlotScope Whether to ignore the `v-slot` variables of `element`.
  */
-function resolveReference(referene: Reference, element: VElement): void {
+function resolveReference(
+    referene: Reference,
+    element: VElement,
+    skipSlotScope: boolean,
+): void {
     let node: VNode | null = element
 
     // Find the variable of this reference.
     while (node?.type === "VElement") {
         for (const variable of node.variables) {
+            if (
+                skipSlotScope &&
+                node === element &&
+                variable.kind === "scope"
+            ) {
+                continue
+            }
             if (variable.id.name === referene.id.name) {
                 referene.variable = variable
                 variable.references.push(referene)
@@ -807,8 +819,22 @@ export function resolveReferences(container: VExpressionContainer): void {
 
     // Resolve.
     if (element != null) {
+        // In Vue, the attributes of an element with `v-slot` are evaluated
+        // outside of the slot, so they don't see the slot props. The children
+        // (whose container's parent is the element) still do. The argument of
+        // `v-slot` itself keeps them as well, since `vue/valid-v-slot` reports
+        // such usage. (`slot-scope` of Vue 2 is not affected.)
+        // https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts#L47-L54
+        const skipSlotScope =
+            container.parent.type !== "VElement" &&
+            element.startTag.attributes.some(
+                (attr) =>
+                    attr.directive &&
+                    attr.key.name.name === "slot" &&
+                    attr.key !== container.parent,
+            )
         for (const reference of container.references) {
-            resolveReference(reference, element)
+            resolveReference(reference, element, skipSlotScope)
         }
     }
 }
