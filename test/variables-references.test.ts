@@ -445,3 +445,86 @@ describe("Variables of v-for and references of v-bind same-name shorthand with k
         assert(vBindReferences[0].variable === variables[0])
     })
 })
+
+describe("Variables of v-slot and references", () => {
+    const code =
+        '<template><comp v-slot="{ x }" :a="x" v-if="x">{{x}}<c v-slot="{ y }" :b="x" :c="y" /></comp></template>'
+    // @ts-expect-error init in beforeAll
+    let variables: Variable[] = null
+    // @ts-expect-error init in beforeAll
+    let vBindReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let vIfReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let mustacheReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let childReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let nestedOwnReferences: Reference[] = null
+
+    beforeAll(() => {
+        const ast = parse(code, { filePath: "test.vue", ...PARSER_OPTIONS }).ast
+        const element = ast.templateBody!.children[0] as VElement
+        const child = element.children[1] as VElement
+
+        variables = element.variables
+        vBindReferences = (element.startTag.attributes[1] as VDirective).value!
+            .references
+        vIfReferences = (element.startTag.attributes[2] as VDirective).value!
+            .references
+        mustacheReferences = (element.children[0] as VExpressionContainer)
+            .references
+        childReferences = (child.startTag.attributes[1] as VDirective).value!
+            .references
+        nestedOwnReferences = (child.startTag.attributes[2] as VDirective)
+            .value!.references
+    })
+
+    it("should be visible only to the children, not to the attributes of the same element", () => {
+        assert(variables.length === 1)
+        assert(variables[0].references.length === 2)
+        assert(variables[0].references[0] === mustacheReferences[0])
+        assert(variables[0].references[1] === childReferences[0])
+        assert(vBindReferences[0].variable === null)
+        assert(vIfReferences[0].variable === null)
+        assert(mustacheReferences[0].variable === variables[0])
+        assert(childReferences[0].variable === variables[0])
+        assert(nestedOwnReferences[0].variable === null)
+    })
+})
+
+describe("Variables of v-slot on <template> and references", () => {
+    const code =
+        '<template><comp><template #[x]="{ x }" v-if="x">{{x}}</template></comp></template>'
+    // @ts-expect-error init in beforeAll
+    let variables: Variable[] = null
+    // @ts-expect-error init in beforeAll
+    let argumentReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let vIfReferences: Reference[] = null
+    // @ts-expect-error init in beforeAll
+    let mustacheReferences: Reference[] = null
+
+    beforeAll(() => {
+        const ast = parse(code, { filePath: "test.vue", ...PARSER_OPTIONS }).ast
+        const comp = ast.templateBody!.children[0] as VElement
+        const element = comp.children[0] as VElement
+        const vSlot = element.startTag.attributes[0] as VDirective
+
+        variables = element.variables
+        argumentReferences = (vSlot.key.argument as VExpressionContainer)
+            .references
+        vIfReferences = (element.startTag.attributes[1] as VDirective).value!
+            .references
+        mustacheReferences = (element.children[0] as VExpressionContainer)
+            .references
+    })
+
+    it("should not be visible to v-if, but still to the dynamic argument of v-slot", () => {
+        assert(variables.length === 1)
+        assert(vIfReferences[0].variable === null)
+        assert(mustacheReferences[0].variable === variables[0])
+        // `vue/valid-v-slot` relies on this to report the dynamic argument.
+        assert(argumentReferences[0].variable === variables[0])
+    })
+})
