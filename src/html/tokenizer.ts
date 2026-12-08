@@ -40,9 +40,11 @@ import {
     LEFT_SQUARE_BRACKET,
     LESS_THAN_SIGN,
     LINE_FEED,
+    LINE_SEPARATOR,
     NULL,
     NULL_REPLACEMENT,
     NUMBER_SIGN,
+    PARAGRAPH_SEPARATOR,
     QUESTION_MARK,
     QUOTATION_MARK,
     RIGHT_CURLY_BRACKET,
@@ -358,7 +360,14 @@ export class Tokenizer {
      * Advance the current line and column.
      */
     private advanceLocation(): void {
-        if (this.lastCodePointRaw === LINE_FEED) {
+        // The same line terminators as ESLint's `SourceCode`: LF, CR (CRLF is
+        // merged in `consumeNextCodePoint`), LS and PS.
+        if (
+            this.lastCodePointRaw === LINE_FEED ||
+            this.lastCodePointRaw === CARRIAGE_RETURN ||
+            this.lastCodePointRaw === LINE_SEPARATOR ||
+            this.lastCodePointRaw === PARAGRAPH_SEPARATOR
+        ) {
             this.lineTerminators.push(this.offset)
             this.line += 1
             this.column = 0

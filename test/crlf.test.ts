@@ -54,4 +54,39 @@ describe("About CRLF tests", () => {
         )
         assert.ok(parsed.ast.comments![0].value.includes("\r\n"))
     })
+
+    for (const [name, eol, lines] of [
+        ["CR", "\r", 1],
+        ["CR and CRLF", "\r\r\n", 2],
+        ["LS", "\u2028", 1],
+        ["PS", "\u2029", 1],
+    ] as const) {
+        it(`should count ${name} as line terminators in locations.`, () => {
+            const parsed = parseForESLint(
+                `<template>${eol}<div>{{ a }}</div>${eol}</template>${eol}<script>${eol}export default {}${eol}</script>`,
+                { sourceType: "module" },
+            )
+            const template = parsed
+                .services!.getDocumentFragment()!
+                .children.find(
+                    (child) =>
+                        child.type === "VElement" && child.name === "template",
+                ) as VElement
+            const div = template.children.find(
+                (child) => child.type === "VElement",
+            ) as VElement
+            assert.deepStrictEqual(div.loc, {
+                start: { line: 1 + lines, column: 0 },
+                end: { line: 1 + lines, column: 18 },
+            })
+            assert.deepStrictEqual(template.loc.end, {
+                line: 1 + lines * 2,
+                column: 11,
+            })
+            assert.deepStrictEqual(parsed.ast.body[0].loc.start, {
+                line: 1 + lines * 4,
+                column: 0,
+            })
+        })
+    }
 })
