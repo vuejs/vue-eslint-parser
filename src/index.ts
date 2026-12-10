@@ -25,6 +25,7 @@ import {
 import { parseStyleElements } from "./style/index"
 import { analyzeScope } from "./script/scope-analyzer"
 import { analyzeScriptSetupScope } from "./script-setup/scope-analyzer"
+import { installTsSysHook, onParseSFC } from "./ts-sys-hook"
 import { name, version } from "../package.json" with { type: "json" }
 
 const STARTS_WITH_LT = /^\s*</u
@@ -66,6 +67,7 @@ export function parseForESLint(
         document = null
         locationCalculator = null
     } else {
+        onParseSFC(options)
         ;({ result, document, locationCalculator } = parseAsSFC(code, options))
     }
 
@@ -215,3 +217,5 @@ export const meta = {
     name,
     version,
 }
+
+installTsSysHook(parseForESLint)
