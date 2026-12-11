@@ -295,6 +295,26 @@ export function create(context) {
 }
 ```
 
+## 🧪 Experimental: `ts.sys.readFile` hook
+
+**This is an experimental feature. It may be changed or deleted without notice in the minor version.**
+
+With type-aware linting (`parserOptions.project` or `parserOptions.projectService` of `@typescript-eslint/parser`), TypeScript loads a `.vue` file from disk as the whole SFC, while `@typescript-eslint/parser` gives it only the code of `<script>` under the same file name. The texts differ, so the TypeScript program is rebuilt for every `.vue` file, and on large projects this dominates the lint time.
+
+Set the environment variable `VUE_ESLINT_PARSER_EXPERIMENTAL_TS_SYS_HOOK=1` to make TypeScript read `.vue` files as the code of `<script>` this parser passes to the script parser. The program is then reused across files.
+
+```sh
+VUE_ESLINT_PARSER_EXPERIMENTAL_TS_SYS_HOOK=1 eslint .
+```
+
+- `.vue` must be in `parserOptions.extraFileExtensions`.
+- Tested with TypeScript 4.9–6.0. TypeScript 7 has no JavaScript `ts.sys`, and typescript-eslint does not support it yet.
+- The hook patches `ts.sys.readFile` of every TypeScript in `require.cache` of the ESLint process and loads `typescript` from the current working directory first. Only `.vue` paths are affected; ESLint itself still reads the SFC.
+- Set the variable in the environment of the process that runs ESLint, including the ESLint server of your editor (e.g. start the editor from a shell where it is set). Setting `process.env` in `eslint.config.js` is too late: imports run before the config body.
+- The patch is global for the process. Other code in the ESLint process that reads `.vue` files through `ts.sys` gets the code of `<script>` too, e.g. `@vue/compiler-sfc` after `registerTS()` resolving types imported from another `.vue`.
+- TypeScript used to hold a `.vue` file that was not linted yet as the whole SFC parsed as TypeScript. Now it holds the code of `<script>`, so types of globals declared in SFCs (`declare global`, or scripts without `import`/`export`) are correct regardless of the lint order. Such reports may change.
+- A `<script setup>` without `import`/`export` is a global script for TypeScript, so its top-level declarations (e.g. `const props`) clash with the same names in other such files. Set `"moduleDetection": "force"` in `tsconfig.json` (`@vue/tsconfig` already does) to treat every file as a module, as Vue compiles SFCs.
+
 ## ⚠️ Known Limitations
 
 Some rules make warnings due to the outside of `<script>` tags.
