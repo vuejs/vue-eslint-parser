@@ -16,5 +16,6 @@ export default defineConfig({
     },
     dts: true,
     format: "cjs",
+    external: ["typescript"],
     inlineOnly: ["@typescript-eslint/types"],
 })
