@@ -979,6 +979,7 @@ export class Tokenizer {
 
         function maybeValidCustomBlock(this: Tokenizer, nextCp: number) {
             return (
+                nextCp !== EOF &&
                 this.currentToken &&
                 this.lastTagOpenToken?.value.startsWith(
                     this.currentToken.value + String.fromCodePoint(nextCp),
