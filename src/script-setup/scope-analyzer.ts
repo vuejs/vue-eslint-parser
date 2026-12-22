@@ -99,21 +99,77 @@ function capitalize(str: string) {
     return str[0].toUpperCase() + str.slice(1)
 }
 
+// Initializers that can define a component and can never be a ref.
+// https://github.com/vuejs/core/blob/v3.5.46/packages/compiler-sfc/src/compileScript.ts#L1315-L1341
+const NEVER_REF_NODE_TYPES = new Set([
+    "ArrayExpression",
+    "ArrowFunctionExpression",
+    "ClassExpression",
+    "FunctionExpression",
+    "ObjectExpression",
+    "TaggedTemplateExpression",
+])
+
 /**
- * Checks whether the variable is a default import of a `.vue` file.
- * Vue's `compileScript` treats it as `setup-const`, which is resolved first.
+ * Checks whether Vue's `compileScript` treats the variable as `setup-const`,
+ * which is resolved before refs and other bindings.
  */
-function isVueFileImport(variable: escopeTypes.Variable | undefined) {
-    const def: any = variable?.defs[0]
-    return (
-        def?.node.type === "ImportDefaultSpecifier" &&
-        def.parent.importKind !== "type" &&
-        // In Vue, only default imports from `.vue` files take precedence.
-        // e.g. with `import Foo from './Foo'` and `const foo = ref()`,
-        // `<foo>` renders `foo`, so `Foo` is actually unused.
-        // https://github.com/vuejs/core/blob/v3.5.46/packages/compiler-sfc/src/compileScript.ts#L756-L761
-        def.parent.source.value.endsWith(".vue")
+function isSetupConst(variable: escopeTypes.Variable | undefined) {
+    // Skip types and overload signatures that share the name with the value.
+    const def: any = variable?.defs.find(
+        (d: any) => d.type !== "Type" && d.node.type !== "TSDeclareFunction",
     )
+    switch (def?.node.type) {
+        case "FunctionDeclaration":
+            return true
+        case "ClassDeclaration":
+            return !def.node.declare
+        case "ImportNamespaceSpecifier":
+            return def.parent.importKind !== "type"
+        case "ImportDefaultSpecifier":
+        case "ImportSpecifier":
+            return (
+                def.parent.importKind !== "type" &&
+                def.node.importKind !== "type" &&
+                // In Vue, only imports from `vue` and default imports from
+                // `.vue` files take precedence.
+                // e.g. with `import Foo from './Foo'` and `const foo = ref()`,
+                // `<foo>` renders `foo`, so `Foo` is actually unused.
+                // https://github.com/vuejs/core/blob/v3.5.46/packages/compiler-sfc/src/compileScript.ts#L756-L761
+                (def.parent.source.value === "vue" ||
+                    (isDefaultImport(def.node) &&
+                        def.parent.source.value.endsWith(".vue")))
+            )
+        case "VariableDeclarator":
+            return (
+                def.parent.kind === "const" &&
+                def.node.id.type === "Identifier" &&
+                NEVER_REF_NODE_TYPES.has(unwrapTSNode(def.node.init)?.type)
+            )
+        default:
+            return false
+    }
+}
+
+/**
+ * Checks for `import Foo from` and `import { default as Foo } from`.
+ */
+function isDefaultImport(node: any) {
+    return (
+        node.type === "ImportDefaultSpecifier" ||
+        (node.imported.name ?? node.imported.value) === "default"
+    )
+}
+
+/**
+ * Get the expression without TypeScript wrappers. e.g. `{} as Foo` -> `{}`
+ */
+function unwrapTSNode(node: any) {
+    let target = node
+    while (target?.type.startsWith("TS") && target.expression) {
+        target = target.expression
+    }
+    return target
 }
 
 /**
@@ -174,9 +230,10 @@ function analyzeUsedInTemplateVariables(
     function markSetupReferenceVariableAsUsed(name: string) {
         const camelName = camelize(name)
         const names = [name, camelName, capitalize(camelName)]
-        // Like Vue, `.vue` imports take precedence over refs with a similar name.
+        // Like Vue, `setup-const` bindings (e.g. `.vue` imports and functions)
+        // take precedence over refs with a similar name.
         const found =
-            names.find((n) => isVueFileImport(scriptVariables.get(n))) ??
+            names.find((n) => isSetupConst(scriptVariables.get(n))) ??
             names.find((n) => scriptVariables.has(n))
         if (found) {
             markVariableAsUsed(found)
