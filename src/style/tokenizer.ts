@@ -194,7 +194,12 @@ export class CSSTokenizer {
      */
     private consumeWord(start: number): CSSToken {
         let cp = this.consumeNextCodePoint()
-        while (!isWhitespace(cp) && !isPunctuator(cp) && !isQuote(cp)) {
+        while (
+            cp !== EOF &&
+            !isWhitespace(cp) &&
+            !isPunctuator(cp) &&
+            !isQuote(cp)
+        ) {
             cp = this.consumeNextCodePoint()
         }
         this.reconsuming = true
