@@ -68,7 +68,9 @@ export function replaceAndSplitTokens(
     let lastIndex = sortedLastIndexBy(document.tokens, node, byRange1)
     if (
         lastIndex === 0 ||
-        node.range[1] < document.tokens[lastIndex].range[1]
+        // The node can end with the last token if `<style>` is not closed.
+        (lastIndex < document.tokens.length &&
+            node.range[1] < document.tokens[lastIndex].range[1])
     ) {
         // split
         const beforeToken = document.tokens[lastIndex]
