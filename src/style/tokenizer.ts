@@ -264,6 +264,8 @@ export class CSSTokenizer {
                     valueEndOffset = this.offset - 1
                     break
                 }
+                // The next "*" can also close the comment. e.g. "**/"
+                continue
             }
             cp = this.consumeNextCodePoint()
         }
